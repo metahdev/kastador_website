@@ -353,6 +353,43 @@ html[lang=kk] .kk-note{display:block}
 .b-ba .l{left:14px}.b-ba .r{right:14px}
 .b-ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 @media (max-width:860px){.b-hero .b-tri a{height:52vh}}
+
+/* ───────── B v4: film-strip history, testimonial, closing ───────── */
+.b-time{height:auto;margin-top:clamp(60px,8vw,120px)}
+.b-stick{display:flex;flex-direction:column}
+.b-head{flex:0 0 31vh;display:flex;justify-content:space-between;align-items:flex-end;padding:0 4vw 2.5vh}
+.b-head .b-th{position:static;align-self:flex-start;margin-top:7vh}
+.b-head .b-yy{position:static;font-size:clamp(96px,17vw,270px);line-height:.78;text-shadow:none}
+.b-film{flex:1;display:flex;align-items:center;gap:clamp(16px,1.8vw,30px);padding:0 6vw;width:max-content;will-change:transform}
+.b-film figure{margin:0;flex:0 0 auto;width:min-content}
+.b-film img{display:block;height:var(--h);width:auto;aspect-ratio:var(--ar);max-width:none;object-fit:cover;filter:saturate(.94) contrast(1.03)}
+.b-film .h1{--h:47vh}.b-film .h2{--h:35vh;align-self:flex-start;margin-top:1vh}.b-film .h3{--h:28vh;align-self:flex-end;margin-bottom:7vh}
+.b-film figcaption{font:400 14px/1.4 "Geologica";color:#cdc3b3;padding-top:10px;min-width:100%}
+.b-film .doc img{background:#fff;filter:none;box-shadow:0 20px 60px rgba(0,0,0,.55);transform:rotate(-1.6deg)}
+.b-film .doc:nth-of-type(even) img{transform:rotate(1.4deg)}
+.b-film .print img{border:8px solid #f1eee6;border-bottom-width:26px;transform:rotate(1.5deg);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.b-film .card{width:clamp(220px,24vh,300px);border-left:1px solid #d2ae84;padding:6px 0 6px 22px}
+.b-film .card figcaption{font:300 clamp(20px,2.6vh,27px)/1.25 "Spectral",serif;color:#f1eee6;padding:0}
+.b-film .card.brand img{height:auto;width:100%;aspect-ratio:auto;filter:none;background:#efe6d8;padding:14px;margin-bottom:18px}
+.b-film .card.end{border-color:#f1eee6;margin-right:20vw}
+.b-bar{flex:0 0 2px;margin:0 4vw 5vh;background:rgba(241,238,230,.16)}
+.b-bar i{display:block;height:100%;background:#d2ae84;transform-origin:0 50%;transform:scaleX(0)}
+.b-tm{text-align:center;padding:clamp(80px,10vw,150px) 8vw;border-top:1px solid #d8d2c4}
+.b-tm .lg{height:52px;margin:0 auto 34px}
+.b-tm blockquote{margin:0 auto;max-width:1000px;font:300 clamp(26px,3vw,44px)/1.25 "Spectral",serif}
+.b-tm cite{display:block;margin-top:26px;font:400 14px "Geologica";font-style:normal;color:var(--mut)}
+.b-docs{display:flex;justify-content:center;align-items:flex-start;gap:clamp(20px,4vw,64px);margin-top:clamp(50px,6vw,90px)}
+.b-docs figure{margin:0;width:clamp(120px,17vw,230px);position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1),z-index 0s .2s}
+.b-docs img{width:100%;background:#fff;box-shadow:0 14px 40px rgba(60,45,30,.22)}
+.b-docs figure:nth-child(1){transform:rotate(-3deg)}.b-docs figure:nth-child(2){transform:rotate(1.5deg) translateY(18px)}.b-docs figure:nth-child(3){transform:rotate(-1.5deg)}
+.b-docs figure:hover{transform:scale(1.9) rotate(0);z-index:5;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.b-docs figcaption{font-size:12px;color:var(--mut);padding-top:12px;line-height:1.4}
+.b-end{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#f1eee6;overflow:hidden;margin-top:6px}
+.b-end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.3) brightness(.5)}
+.b-end div{position:relative;padding:clamp(40px,6vw,90px) 4vw}
+.b-end h2{font:300 clamp(40px,6vw,96px)/1 "Spectral",serif;margin:0 0 34px;max-width:12em}
+.b-end .b-cta{display:inline-block;border-color:#f1eee6;padding:16px 30px;font-size:16px}
+@media (max-width:860px){.b-head{flex-basis:26vh}.b-docs figure:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -404,8 +441,8 @@ html[lang=kk] .kk-note{display:block}
   </section>
   <section class="a-q">
     <img src="img/chevron.svg" alt="Chevron">
-    <blockquote data-t="quote">«Зарекомендовало себя надёжным партнёром в сфере EPC-проектов, способным выполнять поставленные задачи. Умение организовать слаженную работу субподрядных организаций позволило успешно выполнить все договорные обязательства».</blockquote>
-    <cite data-t="quote_src">Chevron MunaiGas Inc., рекомендательное письмо</cite>
+    <blockquote data-t="quote">«Компания ТОО ДСУ Кастадор оправдало наши ожидания и зарекомендовало себя надежным партнером в сфере EPC проектов, способным выполнять поставленные задачи».</blockquote>
+    <cite data-t="quote_src">Генеральный менеджер, производственные объекты Шеврон Мунайгаз Инк. в Атырау · письмо-отзыв</cite>
   </section>
   <section class="a-fam">
     <div class="t"><h2 class="a-h1"><span class="s" data-t="fam_eb">Основатель</span><span class="b" data-t="fam_name">[Имя основателя]</span></h2><div class="a-body" style="text-align:center"><p data-t="fam_p">Кастадор — семейная компания из Атырау. Мы живём в городе, который строим.</p></div></div>
@@ -430,17 +467,41 @@ html[lang=kk] .kk-note{display:block}
   </section>
   </div>
   <section class="b-time" id="b-tl"><div class="b-stick">
-    <figure class="b-sl brand" data-y="2001"><img src="img/kastador.png" alt=""><figcaption><span data-t="tl1">Основание компании</span></figcaption></figure>
-    <figure class="b-sl print" data-y="2006"><img src="img/academy.webp" alt=""><figcaption><span data-t="tl3">ЖК «Академия», 11 200 м²</span></figcaption></figure>
-    <figure class="b-sl" data-y="2011"><img src="img/t0.webp" alt=""><figcaption><span data-t="s0c">Территория до начала строительства</span></figcaption></figure>
-    <figure class="b-sl" data-y="2012"><img src="img/frame-2012.webp" alt=""><figcaption><span data-t="tl12">Завод Chevron: каркас и стены</span></figcaption></figure>
-    <figure class="b-sl" data-y="2013"><img src="img/plant-aerial.webp" alt=""><figcaption><span data-t="tl13">Завод сдан: 14 512 м²</span></figcaption></figure>
-    <figure class="b-sl" data-y="2013"><img src="img/nazarbayev-2013.webp" alt=""><figcaption><span data-t="tl7">Завод открывает Президент Казахстана</span></figcaption></figure>
-    <figure class="b-sl" data-y="2019"><img src="img/school-aerial.webp" alt=""><figcaption><span data-t="p3_t">Школа на 624 ученика</span></figcaption></figure>
-    <figure class="b-sl" data-y="2021"><img src="img/flag-day.webp" alt="" style="object-position:50% 22%"><figcaption><span data-t="p2_t">Площадь с флагштоком</span></figcaption></figure>
-    <figure class="b-sl" data-y="2023"><img src="img/tum-towers.webp" alt=""><figcaption><span data-t="tl10">Начало стройки ЖК Tumarsana</span> <span class="viz" data-t="viz">визуализация</span></figcaption></figure>
-    <figure class="b-sl" data-y="2026"><img src="img/tum-night.webp" alt=""><figcaption><span data-t="tl11">Дальше — следующие десятилетия</span> <span class="viz" data-t="viz">визуализация</span></figcaption></figure>
-    <div class="b-th" data-t="b_tl">25 лет в Атырау</div><div class="b-yy">2001</div><div class="b-cp"></div><div class="b-ticks"></div>
+    <div class="b-head"><div class="b-th" data-t="b_tl">25 лет в Атырау</div><div class="b-yy">2001</div></div>
+    <div class="b-film">
+      <figure class="card brand" data-y="2001"><img src="img/kastador.png" alt=""><figcaption data-t="f_brand">2001 · Основание компании в Атырау</figcaption></figure>
+      <figure class="card" data-y="2003"><figcaption data-t="f_opera">2003–2005 · ЖК «Опера» · 9 400 м²</figcaption></figure>
+      <figure class="h3 print" data-y="2006"><img src="img/academy.webp" alt="" style="--ar:1.411"><figcaption data-t="f_acad">2006–2008 · ЖК «Академия» · 11 200 м²</figcaption></figure>
+      <figure class="card" data-y="2009"><figcaption data-t="f_zhan">2009–2012 · Дороги и тепловые сети, Жанаозен · 9 464 млн ₸</figcaption></figure>
+      <figure class="h1" data-y="2011"><img src="img/t0.webp" alt="" style="--ar:1.333"><figcaption data-t="f_t0">Май 2011 · Степь, где будет завод Chevron</figcaption></figure>
+      <figure class="h3" data-y="2011"><img src="img/t1.webp" alt="" style="--ar:1.667"><figcaption data-t="f_t1">Июнь 2011 · Фундамент</figcaption></figure>
+      <figure class="h2" data-y="2011"><img src="img/t2.webp" alt="" style="--ar:1.667"><figcaption data-t="f_t2">Октябрь 2011 · Каркас</figcaption></figure>
+      <figure class="h3" data-y="2012"><img src="img/t3.webp" alt="" style="--ar:1.667"><figcaption data-t="f_t3">Январь 2012 · Стены</figcaption></figure>
+      <figure class="h1" data-y="2012"><img src="img/frame-2012.webp" alt="" style="--ar:1.509"><figcaption data-t="f_fr">Январь 2012 · Под крышей</figcaption></figure>
+      <figure class="h2" data-y="2012"><img src="img/shell-2012.webp" alt="" style="--ar:1.333"><figcaption data-t="f_sh">Март 2012 · Корпус</figcaption></figure>
+      <figure class="h3" data-y="2012"><img src="img/t4.webp" alt="" style="--ar:1.333"><figcaption data-t="f_t4">Апрель 2012 · Полы</figcaption></figure>
+      <figure class="h2 doc" data-y="2012"><img src="img/doc-oark.webp" alt="" style="--ar:0.773"><figcaption data-t="f_oark">Апрель 2012 · «Лучшая строительная компания Западного региона»</figcaption></figure>
+      <figure class="h1" data-y="2012"><img src="img/plant-install.webp" alt="" style="--ar:1.333"><figcaption data-t="f_inst">Июнь 2012 · Монтаж оборудования</figcaption></figure>
+      <figure class="h1" data-y="2013"><img src="img/plant-aerial.webp" alt="" style="--ar:1.767"><figcaption data-t="f_aer">Май 2013 · Отделка завершена</figcaption></figure>
+      <figure class="h2" data-y="2013"><img src="img/watson-2013.webp" alt="" style="--ar:1.5"><figcaption data-t="f_wat">Май 2013 · На заводе — председатель совета директоров Chevron Джон Уотсон</figcaption></figure>
+      <figure class="h1" data-y="2013"><img src="img/nazarbayev-2013.webp" alt="" style="--ar:1.5"><figcaption data-t="f_naz">Июнь 2013 · Завод открывает Президент Казахстана</figcaption></figure>
+      <figure class="h2" data-y="2013"><img src="img/t5.webp" alt="" style="--ar:1.333"><figcaption data-t="f_t5">Июль 2013 · Пусконаладка завершена</figcaption></figure>
+      <figure class="h3" data-y="2013"><img src="img/plant-hall.webp" alt="" style="--ar:1.511"><figcaption data-t="f_hall">2013 · Цех</figcaption></figure>
+      <figure class="h1" data-y="2013"><img src="img/office-atrium.webp" alt="" style="--ar:1.51"><figcaption data-t="f_off">2013 · Офис завода</figcaption></figure>
+      <figure class="h3" data-y="2013"><img src="img/office-lounge.webp" alt="" style="--ar:1.51"><figcaption data-t="f_off">2013 · Офис завода</figcaption></figure>
+      <figure class="h2 doc" data-y="2013"><img src="img/doc-hse.webp" alt="" style="--ar:1.371"><figcaption data-t="f_hse">Октябрь 2013 · Chevron: признание за охрану труда</figcaption></figure>
+      <figure class="h1 doc" data-y="2013"><img src="img/doc-ref.webp" alt="" style="--ar:0.837"><figcaption data-t="f_ref">Письмо-отзыв Chevron</figcaption></figure>
+      <figure class="h1" data-y="2016"><img src="img/school-aerial.webp" alt="" style="--ar:1.76"><figcaption data-t="f_sch">2016–2019 · Школа на 624 ученика</figcaption></figure>
+      <figure class="h3" data-y="2016"><img src="img/school.webp" alt="" style="--ar:2.337"><figcaption data-t="f_sch">2016–2019 · Школа на 624 ученика</figcaption></figure>
+      <figure class="h1" data-y="2018"><img src="img/flag-day.webp" alt="" style="--ar:0.929"><figcaption data-t="f_flag">2018–2021 · Площадь с флагштоком</figcaption></figure>
+      <figure class="h3" data-y="2018"><img src="img/flag-night.webp" alt="" style="--ar:1.59"><figcaption data-t="f_flag">2018–2021 · Площадь с флагштоком</figcaption></figure>
+      <figure class="h1" data-y="2023"><img src="img/tum-towers.webp" alt="" style="--ar:1.375"><figcaption data-t="f_tum">2023 · ЖК Tumarsana · визуализация</figcaption></figure>
+      <figure class="h3" data-y="2023"><img src="img/tum-entrance.webp" alt="" style="--ar:1.375"><figcaption data-t="f_tum">2023 · ЖК Tumarsana · визуализация</figcaption></figure>
+      <figure class="h2" data-y="2023"><img src="img/tum-yard.webp" alt="" style="--ar:1.375"><figcaption data-t="f_tum">2023 · ЖК Tumarsana · визуализация</figcaption></figure>
+      <figure class="h1" data-y="2023"><img src="img/tum-night.webp" alt="" style="--ar:1.376"><figcaption data-t="f_tum">2023 · ЖК Tumarsana · визуализация</figcaption></figure>
+      <figure class="card end" data-y="2026"><figcaption data-t="f_end">2026 · Дальше — следующие десятилетия</figcaption></figure>
+    </div>
+    <div class="b-bar"><i></i></div>
   </div></section>
   <section class="b-ch" id="b-c1">
     <div><div class="eb" data-t="b_c1_eb">01 · Дом</div><h3 data-t="b_c1_h">Тумар — оберег вашего дома</h3><p data-t="b_c1_p">В названии нашего нового комплекса — тумар, традиционный казахский оберег, который носили у сердца как символ защиты и благополучия. Мы верим, что дом должен быть именно таким: местом, где спокойно, надёжно и хорошо.</p><p data-t="b_c1_p2">Дома мы строим с 2003 года: ЖК «Опера», ЖК «Академия», теперь Tumarsana.</p><div class="m"><b data-t="p4_t">ЖК Tumarsana</b><span data-t="p4_m">Собственный проект · строится с 2023 года · 16 этажей · 2 блока</span></div></div>
@@ -454,12 +515,22 @@ html[lang=kk] .kk-note{display:block}
     <div><div class="eb" data-t="b_c3_eb">03 · Гордость</div><h3 data-t="b_c3_h">Площадь, где город поднимает свой флаг</h3><p data-t="b_c3_p">Площадь с флагштоком и школа на 624 ученика — объекты, которые жители Атырау видят каждый день.</p><div class="m"><b data-t="p2_t">Площадь с флагштоком</b><span data-t="p2_m">ТШО · 20 411 м² · 2018–2021</span></div><div class="m"><b data-t="p3_t">Школа на 624 ученика</b><span data-t="p3_m">ТШО · мкр. Жулдыз · 6 512 м² · 2016–2019</span></div></div>
     <div class="g"><figure class="big"><img src="img/flag-day.webp" alt="" loading="lazy" style="aspect-ratio:1.02"></figure><figure><img src="img/school-aerial.webp" alt="" loading="lazy"></figure><figure><img src="img/flag-night.webp" alt="" loading="lazy"></figure></div>
   </section>
-  <section class="b-q"><div class="l">Chevron</div><div><blockquote data-t="quote">«Зарекомендовало себя надёжным партнёром в сфере EPC-проектов, способным выполнять поставленные задачи. Умение организовать слаженную работу субподрядных организаций позволило успешно выполнить все договорные обязательства».</blockquote><cite data-t="quote_src">Chevron MunaiGas Inc., рекомендательное письмо</cite></div></section>
+  <section class="b-tm">
+    <img class="lg" src="img/chevron.svg" alt="Chevron">
+    <blockquote data-t="quote">«Компания ТОО ДСУ Кастадор оправдало наши ожидания и зарекомендовало себя надежным партнером в сфере EPC проектов, способным выполнять поставленные задачи».</blockquote>
+    <cite data-t="quote_src">Генеральный менеджер, производственные объекты Шеврон Мунайгаз Инк. в Атырау · письмо-отзыв</cite>
+    <div class="b-docs">
+      <figure><img src="img/doc-ref.webp" alt="" loading="lazy"><figcaption data-t="f_ref">Письмо-отзыв Chevron</figcaption></figure>
+      <figure><img src="img/doc-hse.webp" alt="" loading="lazy"><figcaption data-t="f_hse">x</figcaption></figure>
+      <figure><img src="img/doc-oark.webp" alt="" loading="lazy"><figcaption data-t="f_oark">x</figcaption></figure>
+    </div>
+  </section>
   <section class="b-fam" id="b-fam">
     <div class="tx"><div style="font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue)" data-t="fam_eb">Основатель</div><h3 data-t="fam_name">[Имя основателя]</h3><p style="font-weight:300;font-size:18px;line-height:1.55;margin:0" data-t="fam_p">Кастадор — семейная компания из Атырау. Мы живём в городе, который строим.</p></div>
     <div class="ph" data-t="ph_founder">Фото: основатель на объекте. Только реальный снимок, без стока</div>
     <div class="ph" data-t="ph_family">Фото: семья основателя</div>
   </section>
+  <section class="b-end"><img src="img/frame-2012.webp" alt="" loading="lazy"><div><h2 data-t="b_end_h">Построим и для вас. На десятилетия.</h2><a class="b-cta" href="#b-ft" data-t="cta">Обсудить проект</a></div></section>
   <footer class="b-ft" id="b-ft"><div class="b-logo"><img src="img/kastador.png" alt="Kastador"></div><span data-t="addr">ул. Элеваторная, 17, Атырау</span><span class="ph" style="padding:8px 14px" data-t="ph_contact">[Телефон и e-mail компании]</span><span data-t="copy">© ТОО «ДСУ Кастадор», 2001–2026</span></footer>
 </div>
 
@@ -513,7 +584,7 @@ html[lang=kk] .kk-note{display:block}
       <div class="c-card t ph-card"><div class="ph" data-t="ph_p5">Фото объекта в Жанаозене — нужны снимки</div><div class="tx"><div class="m" data-t="p5_m">9 464 млн ₸ · 2009–2012</div><h3 data-t="p5_t">Дороги и тепловые сети, Жанаозен</h3><p data-t="p5_d">Крупнейший контракт компании по реестру договоров.</p></div></div>
     </div>
   </section>
-  <section class="c-sec c-q"><img src="img/chevron.svg" alt="Chevron"><div><blockquote data-t="quote">«Зарекомендовало себя надёжным партнёром в сфере EPC-проектов, способным выполнять поставленные задачи. Умение организовать слаженную работу субподрядных организаций позволило успешно выполнить все договорные обязательства».</blockquote><cite data-t="quote_src">Chevron MunaiGas Inc., рекомендательное письмо</cite></div></section>
+  <section class="c-sec c-q"><img src="img/chevron.svg" alt="Chevron"><div><blockquote data-t="quote">«Компания ТОО ДСУ Кастадор оправдало наши ожидания и зарекомендовало себя надежным партнером в сфере EPC проектов, способным выполнять поставленные задачи».</blockquote><cite data-t="quote_src">Генеральный менеджер, производственные объекты Шеврон Мунайгаз Инк. в Атырау · письмо-отзыв</cite></div></section>
   <footer class="c-ft" id="c-ft"><div class="c-logo"><img src="img/kastador.png" alt="Kastador"></div><span data-t="addr">ул. Элеваторная, 17, Атырау</span><span class="ph" style="padding:8px 14px" data-t="ph_contact">[Телефон и e-mail компании]</span><span data-t="copy">© ТОО «ДСУ Кастадор», 2001–2026</span></footer>
 </div>
 
@@ -526,7 +597,7 @@ html[lang=kk] .kk-note{display:block}
   </section>
   <section class="d-split">
     <div class="d-pan photo"><img class="bg" src="img/flag-day.webp" alt="" style="object-position:50% 25%"><div class="z"><div class="eb" data-t="p2_m">ТШО · 20 411 м² · 2018–2021</div><h2 data-t="p2_t">Площадь с флагштоком</h2></div></div>
-    <div class="d-pan grey"><img src="img/chevron.svg" alt="Chevron"><blockquote data-t="quote">«Зарекомендовало себя надёжным партнёром в сфере EPC-проектов, способным выполнять поставленные задачи. Умение организовать слаженную работу субподрядных организаций позволило успешно выполнить все договорные обязательства».</blockquote><cite data-t="quote_src">Chevron MunaiGas Inc., рекомендательное письмо</cite><a class="d-lk" href="#d-aman" data-t="d_more">Подробнее</a></div>
+    <div class="d-pan grey"><img src="img/chevron.svg" alt="Chevron"><blockquote data-t="quote">«Компания ТОО ДСУ Кастадор оправдало наши ожидания и зарекомендовало себя надежным партнером в сфере EPC проектов, способным выполнять поставленные задачи».</blockquote><cite data-t="quote_src">Генеральный менеджер, производственные объекты Шеврон Мунайгаз Инк. в Атырау · письмо-отзыв</cite><a class="d-lk" href="#d-aman" data-t="d_more">Подробнее</a></div>
   </section>
   <section class="d-aman" id="d-aman">
     <p class="d-eb" data-t="d_built_eb">Построено нами</p>
@@ -586,7 +657,7 @@ html[lang=kk] .kk-note{display:block}
   <article class="e-pr" id="e-p3"><figure><img src="img/school-aerial.webp" alt="" loading="lazy"></figure><div><div class="n">03</div><h3 data-t="p3_t">Школа на 624 ученика</h3><p class="m" data-t="p3_m">ТШО · мкр. Жулдыз · 6 512 м² · 2016–2019</p><p data-t="p3_d">Школа в микрорайоне Жулдыз, построенная по заказу Тенгизшевройла. Контракт — 2 015 млн ₸.</p></div></article>
   <article class="e-pr" id="e-p4"><figure><img src="img/tum-bird.webp" alt="" loading="lazy"><span class="viz" data-t="viz">визуализация</span></figure><div><div class="n">04</div><h3 data-t="p4_t">ЖК Tumarsana</h3><p class="m" data-t="p4_m">Собственный проект · строится с 2023 года · 16 этажей · 2 блока</p><p data-t="p4_d">Монолитный каркас, включая межквартирные стены. Вентилируемый фасад, семикамерные немецкие окна с тройным остеклением, лифты Otis. Квартиры от 57 до 154 м².</p></div></article>
   <article class="e-pr" id="e-p5"><figure><div class="ph" data-t="ph_p5">Фото объекта в Жанаозене — нужны снимки</div></figure><div><div class="n">05</div><h3 data-t="p5_t">Дороги и тепловые сети, Жанаозен</h3><p class="m" data-t="p5_m">9 464 млн ₸ · 2009–2012</p><p data-t="p5_d">Крупнейший контракт компании по реестру договоров.</p></div></article>
-  <section class="e-q"><div style="color:var(--mut);font-size:17px">Chevron</div><div><blockquote data-t="quote">«Зарекомендовало себя надёжным партнёром в сфере EPC-проектов, способным выполнять поставленные задачи. Умение организовать слаженную работу субподрядных организаций позволило успешно выполнить все договорные обязательства».</blockquote><cite data-t="quote_src">Chevron MunaiGas Inc., рекомендательное письмо</cite></div></section>
+  <section class="e-q"><div style="color:var(--mut);font-size:17px">Chevron</div><div><blockquote data-t="quote">«Компания ТОО ДСУ Кастадор оправдало наши ожидания и зарекомендовало себя надежным партнером в сфере EPC проектов, способным выполнять поставленные задачи».</blockquote><cite data-t="quote_src">Генеральный менеджер, производственные объекты Шеврон Мунайгаз Инк. в Атырау · письмо-отзыв</cite></div></section>
   <section class="e-fam">
     <div class="t"><div style="color:var(--mut);font-size:17px;margin-bottom:14px" data-t="fam_eb">Основатель</div><div style="font-size:clamp(24px,2vw,32px);line-height:1.2" data-t="fam_name">[Имя основателя]</div><p style="color:#d7d7d7;font-size:17px;line-height:1.5" data-t="fam_p">Кастадор — семейная компания из Атырау. Мы живём в городе, который строим.</p></div>
     <div class="ph" data-t="ph_founder">Фото: основатель на объекте. Только реальный снимок, без стока</div>
@@ -613,6 +684,7 @@ html[lang=kk] .kk-note{display:block}
 <script>
 var T={
 en:{
+f_brand:'2001 · Company founded in Atyrau',f_opera:'2003–2005 · Opera residences · 9,400 m²',f_acad:'2006–2008 · Academy residences · 11,200 m²',f_zhan:'2009–2012 · Roads and heating networks, Zhanaozen · ₸9,464 mn',f_t0:'May 2011 · The steppe where the Chevron plant will stand',f_t1:'June 2011 · Foundations',f_t2:'October 2011 · Steel frame',f_t3:'January 2012 · Envelope',f_fr:'January 2012 · Under the roof',f_sh:'March 2012 · The shell',f_t4:'April 2012 · Floors',f_oark:'April 2012 · “Best Construction Company of the Western Region”',f_inst:'June 2012 · Equipment installation',f_aer:'May 2013 · Finishing complete',f_wat:'May 2013 · Chevron chairman John Watson visits the plant',f_naz:'June 2013 · The President of Kazakhstan opens the plant',f_t5:'July 2013 · Commissioning complete',f_hall:'2013 · Production hall',f_off:'',f_hse:'October 2013 · Chevron recognition for safety',f_ref:'Chevron reference letter',f_sch:'2016–2019 · School for 624 pupils',f_flag:'2018–2021 · Flagpole Square',f_tum:'2023 · Tumarsana · visualisation',f_end:'2026 · Next: the decades ahead',b_end_h:'We’ll build for you too. For decades.',
 nav_projects:'Projects',nav_company:'Company',nav_family:'Family & team',nav_contact:'Contact',cta:'Discuss a project',menu:'Menu',viz:'visualisation',since:'since 2001',
 p1_t:'Atyrau Pipeline Valve Plant',p1_m:'Chevron MunaiGas · 14,512 m² · 2011–2013',
 p1_d:'Turnkey EPC general contract: design, construction and commissioning. 589,640 man-hours without a single recordable injury. The President of Kazakhstan opened the plant in June 2013.',
@@ -623,8 +695,8 @@ p4_d:'A monolithic concrete frame, including the walls between apartments. Venti
 p5_t:'Roads and heating networks, Zhanaozen',p5_m:'₸9,464 mn · 2009–2012',p5_d:'The largest contract in the company’s register.',
 ph_p5:'Photo: the Zhanaozen site — photos needed',ph_founder:'Photo: the founder on site. Real photo only, no stock',ph_team:'Photo: the team on site',ph_family:'Photo: the founder’s family',ph_contact:'[Company phone and e-mail]',
 fam_eb:'Founder',fam_name:'[Founder’s name]',fam_p:'Kastador is a family company from Atyrau. We live in the city we build.',fam_q:'[The founder’s own words, recorded in an interview, not written for him]',
-quote:'“Has proven itself a reliable partner in EPC projects, capable of delivering on the tasks set. Its ability to organise well-coordinated work among subcontractors made it possible to fulfil all contractual obligations.”',
-quote_src:'Chevron MunaiGas Inc., reference letter',addr:'17 Elevatornaya St., Atyrau',copy:'© DSU Kastador LLP, 2001–2026',
+quote:'“DSU Kastador LLP met all our expectations and proved as reliable partner in EPC projects able to execute complex tasks.”',
+quote_src:'General Manager, CMI Manufacturing Facilities in Atyrau · reference letter',addr:'17 Elevatornaya St., Atyrau',copy:'© DSU Kastador LLP, 2001–2026',
 a_bar:'Now building Tumarsana: a monolithic frame, 16 floors.',a_bar_l:'See the project',a_how:'How we work',
 a_cap1:'Pipeline valve plant, Atyrau, 2013.',a_cap2:'Tumarsana, Atyrau. Visualisation.',a_h1a:'Building in Atyrau since 2001,',a_h1b:'answerable for every metre.',
 a_p1:'Kastador is a full-cycle general contractor. We design, build and commission. The concrete comes from our own plant, and the machinery is our own.',
@@ -644,6 +716,7 @@ d_built_eb:'Built by us',d_built_h:'Buildings we answer for',d_all:'All five pro
 e_st:'Kastador is a general contractor from Atyrau. For twenty-five years we have built plants, schools, squares and homes.',eb_kinds:'What we build',k1:'Residential',k2:'Infrastructure',k3:'Public spaces',k4:'Industrial',tco:'TCO'
 },
 kk:{
+f_brand:'2001 · Компания Атырауда құрылды',f_opera:'2003–2005 · «Опера» ТК · 9 400 м²',f_acad:'2006–2008 · «Академия» ТК · 11 200 м²',f_zhan:'2009–2012 · Жаңаөзен: жолдар мен жылу желілері · 9 464 млн ₸',f_t0:'2011, мамыр · Chevron зауыты салынатын дала',f_t1:'2011, маусым · Іргетас',f_t2:'2011, қазан · Қаңқа',f_t3:'2012, қаңтар · Қабырғалар',f_fr:'2012, қаңтар · Шатыр астында',f_sh:'2012, наурыз · Ғимарат',f_t4:'2012, сәуір · Едендер',f_oark:'2012, сәуір · «Батыс өңірдің үздік құрылыс компаниясы»',f_inst:'2012, маусым · Жабдықты монтаждау',f_aer:'2013, мамыр · Әрлеу аяқталды',f_wat:'2013, мамыр · Зауытта — Chevron директорлар кеңесінің төрағасы Джон Уотсон',f_naz:'2013, маусым · Зауытты Қазақстан Президенті ашты',f_t5:'2013, шілде · Іске қосу-баптау аяқталды',f_hall:'2013 · Цех',f_off:'',f_hse:'2013, қазан · Chevron: еңбек қауіпсіздігі үшін алғыс',f_ref:'Chevron ұсыныс хаты',f_sch:'2016–2019 · 624 оқушыға арналған мектеп',f_flag:'2018–2021 · Ту тұғыры бар алаң',f_tum:'2023 · Tumarsana ТК · визуализация',f_end:'2026 · Алда — келесі онжылдықтар',b_end_h:'Сізге де саламыз. Онжылдықтарға.',
 nav_projects:'Жобалар',nav_company:'Компания туралы',nav_family:'Отбасы және команда',nav_contact:'Байланыс',cta:'Жобаны талқылау',menu:'Мәзір',viz:'визуализация',since:'2001 жылдан бері',
 p1_t:'Атырау құбыр арматурасы зауыты',p1_m:'Chevron MunaiGas · 14 512 м² · 2011–2013',
 p1_d:'Кілтін тапсыратын EPC бас мердігерлігі: жобалау, құрылыс, іске қосу-баптау жұмыстары. 589 640 адам-сағат бойы бірде-бір тіркелген жарақат болған жоқ. 2013 жылдың маусымында зауытты Қазақстан Президенті ашты.',
@@ -654,8 +727,8 @@ p4_d:'Монолитті қаңқа, пәтераралық қабырғалар
 p5_t:'Жаңаөзен: жолдар мен жылу желілері',p5_m:'9 464 млн ₸ · 2009–2012',p5_d:'Компанияның келісімшарттар тізіліміндегі ең ірі келісімшарт.',
 ph_p5:'Сурет: Жаңаөзендегі нысан — суреттер қажет',ph_founder:'Сурет: негізін қалаушы нысанда. Тек нақты сурет, стоксыз',ph_team:'Сурет: команда құрылыс алаңында',ph_family:'Сурет: негізін қалаушының отбасы',ph_contact:'[Компанияның телефоны мен e-mail]',
 fam_eb:'Негізін қалаушы',fam_name:'[Негізін қалаушының аты-жөні]',fam_p:'Кастадор — Атыраудағы отбасылық компания. Өзіміз салып жатқан қалада тұрамыз.',fam_q:'[Негізін қалаушының өз сөзі — сұхбатта жазып алу, ойдан шығармау]',
-quote:'«EPC жобалары саласында қойылған міндеттерді орындай алатын сенімді серіктес ретінде танылды. Қосалқы мердігерлердің үйлесімді жұмысын ұйымдастыра білуі барлық келісімшарттық міндеттемелерді табысты орындауға мүмкіндік берді».',
-quote_src:'Chevron MunaiGas Inc., ұсыныс хат',addr:'Элеваторная көшесі, 17, Атырау',copy:'© «ДСУ Кастадор» ЖШС, 2001–2026',
+quote:'«ДСУ Кастадор ЖШС үмітімізді ақтап, EPC жобалары саласында қойылған міндеттерді орындай алатын сенімді серіктес екенін көрсетті».',
+quote_src:'Бас менеджер, Шеврон Мұнайгаз Инк. Атыраудағы өндірістік нысандары · ұсыныс хат',addr:'Элеваторная көшесі, 17, Атырау',copy:'© «ДСУ Кастадор» ЖШС, 2001–2026',
 a_bar:'Tumarsana ТК салып жатырмыз: монолитті қаңқа, 16 қабат.',a_bar_l:'Жобаны көру',a_how:'Қалай жұмыс істейміз',
 a_cap1:'Құбыр арматурасы зауыты, Атырау, 2013.',a_cap2:'Tumarsana ТК, Атырау. Визуализация.',a_h1a:'2001 жылдан бері Атырауда саламыз,',a_h1b:'әр метрі үшін жауап береміз.',
 a_p1:'Кастадор — толық циклді бас мердігер. Жобалаймыз, саламыз және пайдалануға тапсырамыз. Бетон — өз зауытымыздан, техника — өзіміздікі.',
@@ -687,16 +760,17 @@ var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
   (function f(t){var p=Math.min(1,(t-t0)/1800),q=1-Math.pow(1-p,4);el.textContent=fmt(Math.round(to*q));if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(function(n){co.observe(n)});
 
-/* B: scroll through the decades */
-var bt=document.querySelector('.b-time'),sl=[].slice.call(bt.querySelectorAll('.b-sl')),yy=bt.querySelector('.b-yy'),cp=bt.querySelector('.b-cp'),tkw=bt.querySelector('.b-ticks'),cur=-1;
-sl.forEach(function(){tkw.appendChild(document.createElement('i'))});
-function timeUpd(force){
-  if(st.d!=='b')return;
-  var r=bt.getBoundingClientRect(),p=Math.max(0,Math.min(.9999,-r.top/(r.height-innerHeight))),f=p*sl.length,i=Math.floor(f),fr=f-i;
-  var y0=+sl[i].dataset.y,y1=+(sl[i+1]||sl[i]).dataset.y;
-  yy.textContent=Math.round(y0+(y1-y0)*Math.max(0,(fr-.82)/.18));
-  if(i!==cur||force){cur=i;sl.forEach(function(x,j){x.classList.toggle('on',j===i)});[].forEach.call(tkw.children,function(x,j){x.classList.toggle('on',j<=i)});cp.innerHTML=sl[i].querySelector('figcaption').innerHTML}
+/* B: film-strip history */
+var bt=document.querySelector('.b-time'),film=bt.querySelector('.b-film'),fit=[].slice.call(film.children),yy=bt.querySelector('.b-yy'),bbar=bt.querySelector('.b-bar i');
+function sizeT(){bt.style.height=(innerHeight+Math.max(0,film.offsetWidth-innerWidth))+'px'}
+function timeUpd(){
+  if(st.d!=='b')return; sizeT();
+  var r=bt.getBoundingClientRect(),max=Math.max(1,film.offsetWidth-innerWidth),x=Math.max(0,Math.min(max,-r.top));
+  film.style.transform='translate3d('+(-x)+'px,0,0)';
+  var ph=x+innerWidth*(.1+.5*x/max),y=fit[0].dataset.y;for(var i=0;i<fit.length;i++){if(fit[i].offsetLeft<=ph)y=fit[i].dataset.y;else break}
+  if(yy.textContent!==y)yy.textContent=y; bbar.style.transform='scaleX('+x/max+')';
 }
+addEventListener('resize',function(){timeUpd()});film.querySelectorAll('img').forEach(function(i){i.addEventListener('load',function(){timeUpd()})});
 var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;timeUpd()})}},{passive:true});
 
 /* E: drifting strip + hover image */
@@ -711,7 +785,7 @@ document.querySelectorAll('.e-list a').forEach(function(a){
 document.querySelectorAll('.b-ba').forEach(function(w){var r=w.querySelector('input');r.addEventListener('input',function(){w.style.setProperty('--x',r.value+'%')});
   new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1600),q=1-Math.pow(1-p,3),v=100-50*q;r.value=v;w.style.setProperty('--x',v+'%');if(p<1)requestAnimationFrame(f)})(t0)}},{threshold:.5}).observe(w)});
 
-var SEQ=['t0','t1','t2','t3','t4','t5'],seqI=0,st={d:'a',l:'ru'};
+var SEQ=['t0','t1','t2','t3','t4','t5'],seqI=0,st={d:'b',l:'ru'};
 function tr(k){return (T[st.l]&&T[st.l][k])||T.ru[k]||''}
 function apply(){
   document.querySelectorAll('.d').forEach(function(x){x.classList.toggle('on',x.id===st.d)});
@@ -720,12 +794,12 @@ function apply(){
   document.documentElement.lang=st.l;
   document.querySelectorAll('[data-t]').forEach(function(n){n.innerHTML=tr(n.dataset.t)});
   var c=document.getElementById('a-seq-cap');c.dataset.t='s'+seqI+'c';c.innerHTML=tr(c.dataset.t);
-  history.replaceState(null,'','#'+st.d+'-'+st.l);timeUpd(true);
-  try{localStorage.setItem('kst',JSON.stringify(st))}catch(e){}
+  history.replaceState(null,'','#'+st.d+'-'+st.l);timeUpd();
+  try{localStorage.setItem('kst2',JSON.stringify(st))}catch(e){}
 }
 (function init(){
   var h=location.hash.match(/^#([a-e])-(ru|kk|en)$/);
-  if(h){st.d=h[1];st.l=h[2]}else{try{var s=JSON.parse(localStorage.getItem('kst'));if(s&&s.d)st=s}catch(e){}}
+  if(h){st.d=h[1];st.l=h[2]}else{try{var s=JSON.parse(localStorage.getItem('kst2'));if(s&&s.d)st=s}catch(e){}}
   apply();
 })();
 addEventListener('hashchange',function(){var h=location.hash.match(/^#([a-e])-(ru|kk|en)$/);if(h&&(h[1]!==st.d||h[2]!==st.l)){st.d=h[1];st.l=h[2];apply();scrollTo(0,0)}});
