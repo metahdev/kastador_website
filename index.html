@@ -404,6 +404,15 @@ html[lang=kk] .kk-note{display:block}
 .b-lg{display:inline-flex;gap:2px}.b-lg button{font-size:13px;padding:7px 8px;border-radius:999px;opacity:.6}
 .b-lg button[aria-pressed=true]{opacity:1;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .b-docs figure:nth-child(1){transform:rotate(-2deg)}
+
+/* ───────── B v6: text cards ───────── */
+.b-film .card{border:0;border-top:1px solid rgba(210,174,132,.7);padding:22px 28px 0 0;justify-content:flex-start;width:clamp(240px,36vh,340px)}
+.b-film .card figcaption{display:flex;flex-direction:column;gap:1.6vh;padding:0;font:inherit}
+.b-film .card figcaption b{font:300 clamp(30px,5vh,52px)/1 "Geologica";letter-spacing:-.035em;color:#d2ae84;white-space:nowrap}
+.b-film .card figcaption span{font:300 clamp(20px,3vh,30px)/1.2 "Spectral",serif;color:#f1eee6}
+.b-film .card figcaption small{font:400 14px/1.45 "Geologica";color:#a8957e}
+.b-film .card.brand img{background:none;padding:0;width:62%;margin:0 0 4vh;order:-1}
+.b-film .card.end{border-top-color:rgba(210,174,132,.7)}
 </style>
 </head>
 <body>
@@ -483,7 +492,7 @@ html[lang=kk] .kk-note{display:block}
   <section class="b-time" id="b-tl"><div class="b-stick">
     <div class="b-head"><div class="b-th" data-t="b_tl">25 лет в Атырау</div><div class="b-yy">2001</div></div>
     <div class="b-film">
-      <figure class="card brand" data-y="2001"><img src="img/kastador.png" alt=""><figcaption data-t="f_brand">2001 · Основание компании в Атырау</figcaption></figure>
+      <figure class="card brand" data-y="2001"><img src="img/kastador-light.png" alt=""><figcaption data-t="f_brand">2001 · Основание компании в Атырау</figcaption></figure>
       <figure class="card" data-y="2003"><figcaption data-t="f_opera">2003–2005 · ЖК «Опера» · 9 400 м²</figcaption></figure>
       <figure class="h1" data-y="2006"><img src="img/academy.webp" alt="" style="--ar:1.411"><figcaption data-t="f_acad">2006–2008 · ЖК «Академия» · 11 200 м²</figcaption></figure>
       <figure class="card" data-y="2008"><figcaption data-t="f_hb">2008 · Финансовый центр Народного банка · проектирование и строительство</figcaption></figure>
@@ -780,6 +789,7 @@ function apply(){
   document.documentElement.lang=st.l;
   document.querySelectorAll('[data-t]').forEach(function(n){n.innerHTML=tr(n.dataset.t)});
   var c=document.getElementById('a-seq-cap');c.dataset.t='s'+seqI+'c';c.innerHTML=tr(c.dataset.t);
+  document.querySelectorAll('.b-film .card figcaption').forEach(function(n){var p=n.textContent.replace(/(\d) (?=\d)/g,'$1\u00a0').split(' · ');n.innerHTML='<b>'+p[0]+'</b><span>'+(p[1]||'')+'</span>'+(p.length>2?'<small>'+p.slice(2).join(' · ')+'</small>':'')});
   history.replaceState(null,'','#'+st.d+'-'+st.l);timeUpd();
   try{localStorage.setItem('kst2',JSON.stringify(st))}catch(e){}
 }
