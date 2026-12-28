@@ -419,7 +419,8 @@ html[lang=kk] .kk-note{display:block}
 .b-head{flex:none;padding:0 4vw 28px;align-items:flex-end}
 .b-head .b-th{margin-top:0;align-self:flex-end;padding-bottom:10px}
 .b-head .b-yy{font-size:clamp(72px,11vw,170px)}
-.b-film{position:relative;width:auto;padding:0 4vw!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4vw;scrollbar-width:none;overscroll-behavior-x:contain;transform:none!important}
+.b-film{position:relative;width:auto;padding:0 4vw!important;overflow-x:auto;scroll-snap-type:none;scrollbar-width:none;overscroll-behavior-x:contain;transform:none!important;will-change:auto}
+.b-film img{filter:none!important}
 .b-film::-webkit-scrollbar{display:none}
 .b-film figure{scroll-snap-align:start}
 .b-film figure:not(.card) img{height:clamp(260px,44vh,480px)!important}
@@ -780,10 +781,18 @@ function timeUpd(){
 }
 var tick=0;film.addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;timeUpd()})}},{passive:true});
 addEventListener('resize',function(){timeUpd()});film.querySelectorAll('img').forEach(function(i){i.addEventListener('load',function(){timeUpd()})});
-bt.querySelectorAll('.b-ar').forEach(function(b){b.onclick=function(){
-  var d=+b.dataset.dir,x=film.scrollLeft,pad=parseFloat(getComputedStyle(film).paddingLeft),t=null;
-  for(var i=0;i<fit.length;i++){var o=fit[i].offsetLeft-pad;if(d>0&&o>x+4){t=o;break}if(d<0&&o<x-4)t=o}
-  film.scrollTo({left:t===null?(d>0?film.scrollWidth:0):t,behavior:'smooth'})}});
+/* arrows: move about one screen per click; rapid clicks chain from the pending target */
+var bTo=null,bTm;
+function bStep(d){
+  var pad=parseFloat(getComputedStyle(film).paddingLeft),max=film.scrollWidth-film.clientWidth,
+      x=bTo!==null?bTo:film.scrollLeft,w=film.clientWidth*.8,t=d>0?max:0,i,o;
+  if(d>0){for(i=0;i<fit.length;i++){o=fit[i].offsetLeft-pad;if(o>x+4&&o+fit[i].offsetWidth>x+w){t=o;break}}}
+  else{for(i=fit.length-1;i>=0;i--){o=fit[i].offsetLeft-pad;if(o<x-4&&o<=x-w){t=o;break}}if(i<0)t=0}
+  bTo=Math.max(0,Math.min(max,t));film.scrollTo({left:bTo,behavior:'smooth'});
+  clearTimeout(bTm);bTm=setTimeout(function(){bTo=null},700)}
+bt.querySelectorAll('.b-ar').forEach(function(b){b.onclick=function(){bStep(+b.dataset.dir)}});
+addEventListener('keydown',function(e){if(st.d!=='b'||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')||e.target.closest('input,textarea'))return;
+  var r=bt.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4){e.preventDefault();bStep(e.key==='ArrowRight'?1:-1)}});
 
 /* E: drifting strip + hover image */
 var trk=document.querySelector('.e-track');trk.innerHTML+=trk.innerHTML;
