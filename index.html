@@ -413,6 +413,23 @@ html[lang=kk] .kk-note{display:block}
 .b-film .card figcaption small{font:400 14px/1.45 "Geologica";color:#a8957e}
 .b-film .card.brand img{background:none;padding:0;width:62%;margin:0 0 4vh;order:-1}
 .b-film .card.end{border-top-color:rgba(210,174,132,.7)}
+/* history strip: normal section with arrows (no scroll-jacking) */
+.b-time{height:auto!important;padding:clamp(48px,6vw,84px) 0 clamp(40px,5vw,64px)}
+.b-stick{position:static;height:auto;overflow:visible}
+.b-head{flex:none;padding:0 4vw 28px;align-items:flex-end}
+.b-head .b-th{margin-top:0;align-self:flex-end;padding-bottom:10px}
+.b-head .b-yy{font-size:clamp(72px,11vw,170px)}
+.b-film{position:relative;width:auto;padding:0 4vw!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:4vw;scrollbar-width:none;overscroll-behavior-x:contain;transform:none!important}
+.b-film::-webkit-scrollbar{display:none}
+.b-film figure{scroll-snap-align:start}
+.b-film figure:not(.card) img{height:clamp(260px,44vh,480px)!important}
+.b-film .card{height:clamp(260px,44vh,480px)}
+.b-film .card.end{margin-right:0}
+.b-ctl{display:flex;align-items:center;gap:10px;margin:26px 4vw 0}
+.b-ctl .b-bar{flex:1;height:2px;margin:0 14px 0 0}
+.b-ar{width:48px;height:48px;border:1px solid rgba(241,238,230,.45);border-radius:50%;color:#f1eee6;font-size:18px;transition:background .2s,border-color .2s,opacity .2s}
+.b-ar:hover:not(:disabled){background:#d2ae84;border-color:#d2ae84;color:#17120f}
+.b-ar:disabled{opacity:.3;cursor:default}
 </style>
 </head>
 <body>
@@ -512,7 +529,7 @@ html[lang=kk] .kk-note{display:block}
       <figure class="h1" data-y="2023"><img src="img/tum-night.webp" alt="" style="--ar:1.376"><figcaption data-t="f_tum">2023 · ЖК Tumarsana · визуализация</figcaption></figure>
       <figure class="card end" data-y="2026"><figcaption data-t="f_end">2026 · Дальше — следующие десятилетия</figcaption></figure>
     </div>
-    <div class="b-bar"><i></i></div>
+    <div class="b-ctl"><div class="b-bar"><i></i></div><button class="b-ar" data-dir="-1" aria-label="Назад">←</button><button class="b-ar" data-dir="1" aria-label="Вперёд">→</button></div>
   </div></section>
   <section class="b-ch" id="b-c1">
     <div><div class="eb" data-t="b_c1_eb">01 · Дом</div><h3 data-t="b_c1_h">Строим дома с 2003 года</h3><p data-t="b_c1_p">Четыре жилых комплекса за двадцать лет: собственные проекты и жильё для сотрудников NCOC. Сейчас строим Tumarsana — монолитный каркас, 16 этажей.</p><div class="m"><b data-t="p4_t">ЖК Tumarsana</b><span data-t="p4_m">Собственный проект · строится с 2023 года · 16 этажей · 2 блока</span></div><div class="m"><b data-t="h_riv">ЖК «Ривьера»</b><span data-t="h_riv_m">NCOC · 2013–2016</span></div><div class="m"><b data-t="h_ac">ЖК «Академия»</b><span data-t="h_ac_m">Собственный проект · 11 200 м² · 2006–2008</span></div><div class="m"><b data-t="h_op">ЖК «Опера»</b><span data-t="h_op_m">Собственный проект · 9 400 м² · 2003–2005</span></div></div>
@@ -754,16 +771,19 @@ document.querySelectorAll('[data-count]').forEach(function(n){co.observe(n)});
 
 /* B: film-strip history */
 var bt=document.querySelector('.b-time'),film=bt.querySelector('.b-film'),fit=[].slice.call(film.children),yy=bt.querySelector('.b-yy'),bbar=bt.querySelector('.b-bar i');
-function sizeT(){bt.style.height=(innerHeight+Math.max(0,film.offsetWidth-innerWidth))+'px'}
 function timeUpd(){
-  if(st.d!=='b')return; sizeT();
-  var r=bt.getBoundingClientRect(),max=Math.max(1,film.offsetWidth-innerWidth),x=Math.max(0,Math.min(max,-r.top));
-  film.style.transform='translate3d('+(-x)+'px,0,0)';
-  var ph=x+innerWidth*(.1+.5*x/max),y=fit[0].dataset.y;for(var i=0;i<fit.length;i++){if(fit[i].offsetLeft<=ph)y=fit[i].dataset.y;else break}
-  if(yy.textContent!==y)yy.textContent=y; bbar.style.transform='scaleX('+x/max+')';
+  if(st.d!=='b')return;
+  var max=Math.max(1,film.scrollWidth-film.clientWidth),x=film.scrollLeft;
+  var ph=x+film.clientWidth*.15,y=fit[0].dataset.y;for(var i=0;i<fit.length;i++){if(fit[i].offsetLeft<=ph)y=fit[i].dataset.y;else break}if(x>=max-2)y=fit[fit.length-1].dataset.y;
+  if(yy.textContent!==y)yy.textContent=y; bbar.style.transform='scaleX('+Math.min(1,x/max)+')';
+  bt.querySelector('[data-dir="-1"]').disabled=x<=2; bt.querySelector('[data-dir="1"]').disabled=x>=max-2;
 }
+var tick=0;film.addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;timeUpd()})}},{passive:true});
 addEventListener('resize',function(){timeUpd()});film.querySelectorAll('img').forEach(function(i){i.addEventListener('load',function(){timeUpd()})});
-var tick=0;addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(function(){tick=0;timeUpd()})}},{passive:true});
+bt.querySelectorAll('.b-ar').forEach(function(b){b.onclick=function(){
+  var d=+b.dataset.dir,x=film.scrollLeft,pad=parseFloat(getComputedStyle(film).paddingLeft),t=null;
+  for(var i=0;i<fit.length;i++){var o=fit[i].offsetLeft-pad;if(d>0&&o>x+4){t=o;break}if(d<0&&o<x-4)t=o}
+  film.scrollTo({left:t===null?(d>0?film.scrollWidth:0):t,behavior:'smooth'})}});
 
 /* E: drifting strip + hover image */
 var trk=document.querySelector('.e-track');trk.innerHTML+=trk.innerHTML;

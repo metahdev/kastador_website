@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kastador · Glass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --concrete:#1b1d1f; --concrete-2:#232629; --steel:#8d969c; --line:rgba(255,255,255,.14);
+  --ink:#f3f1ec; --mut:#a9adb0; --sig:#ff6a1a; /* signal orange, used sparingly */
+  --glass:rgba(255,255,255,.075); --glass-hi:rgba(255,255,255,.55);
+  --r:22px; --gut:clamp(16px,4vw,56px);
+  --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"Geologica",system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--concrete);color:var(--ink);font:300 17px/1.55 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* concrete grain over everything dark */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+
+/* ── glass primitive ─────────────────────────────── */
+.gl{position:relative;border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.07));
+  -webkit-backdrop-filter:blur(22px) saturate(1.7) brightness(1.04);backdrop-filter:blur(22px) saturate(1.7) brightness(1.04);
+  box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.12),
+    0 30px 60px -20px rgba(0,0,0,.55);isolation:isolate;overflow:hidden}
+/* specular highlight that follows the pointer */
+.gl::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(420px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.18),transparent 60%)}
+/* thin rim, brighter at top-left like a bevelled glass edge */
+.gl::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.08) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.3));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.gl.dk{background:linear-gradient(160deg,rgba(40,44,48,.42),rgba(20,22,24,.5));text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.gl.dk .mk,.ba .lb{color:#e6e3dd}
+html.refract .gl{-webkit-backdrop-filter:url(#refract) blur(20px) saturate(1.7);backdrop-filter:url(#refract) blur(20px) saturate(1.7)}
+
+/* drawing-sheet labels */
+.mk{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.mk b{color:var(--sig);font-weight:500}
+.axis{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid currentColor;border-radius:50%;font:500 11px/1 var(--mono)}
+
+/* ── header ───────────────────────────────────────── */
+.hd{position:fixed;top:14px;left:var(--gut);right:var(--gut);z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 10px 10px 22px;border-radius:999px}
+.hd .logo img{height:22px;width:auto}
+.hd nav{display:flex;gap:4px;align-items:center}
+.hd nav a{padding:10px 16px;border-radius:999px;font-size:14px;font-weight:400;transition:background .25s}
+.hd nav a:hover{background:rgba(255,255,255,.1)}
+.hd .cta{background:var(--ink);color:#141414;font-weight:500}
+.hd .cta:hover{background:#fff}
+
+/* ── hero ─────────────────────────────────────────── */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px var(--gut) var(--gut);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes settle{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,24,.45),rgba(20,22,24,0) 30%,rgba(20,22,24,.15) 60%,rgba(20,22,24,.75))}
+/* curtain-wall mullion grid over the photo */
+.mullions{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/6) 100%,linear-gradient(0deg,var(--line) 1px,transparent 1px) 0 0/100% calc(100%/4);
+  -webkit-mask:linear-gradient(180deg,transparent,#000 40%,#000 70%,transparent);mask:linear-gradient(180deg,transparent,#000 40%,#000 70%,transparent);opacity:.6}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:end}
+.slab{padding:clamp(26px,4vw,48px)}
+.slab .mk{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:28px}
+.h1{margin:0;font-weight:300;font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.045em}
+.h1 em{font-style:normal;background:linear-gradient(180deg,#fff,#9aa3a9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:34em;margin:26px 0 0;color:#dcdad5;font-size:clamp(16px,1.3vw,19px)}
+.spec{padding:26px 28px;display:grid;gap:18px}
+.spec .big{display:flex;align-items:baseline;gap:12px}
+.spec .big b{font:300 clamp(64px,8vw,120px)/.85 var(--sans);letter-spacing:-.06em}
+.spec .big span{font-size:15px;color:#dcdad5;max-width:8em;line-height:1.25}
+.spec dl,.pdl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;border-top:1px solid var(--line);padding-top:18px}
+.spec dt,.pdl dt{font:500 11px/1.6 var(--mono);letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+.spec dd,.pdl dd{margin:0;font-size:14px}
+.scroll-hint{position:absolute;z-index:2;right:var(--gut);top:50%;writing-mode:vertical-rl;transform:translateY(-50%)}
+
+/* ── sections ─────────────────────────────────────── */
+.sec{padding:clamp(80px,11vw,160px) var(--gut)}
+.sec-hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(32px,4vw,56px);border-bottom:1px solid var(--line);padding-bottom:18px}
+.h2{margin:0;font-weight:300;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
+
+/* three directions: photo tiles with glass captions */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tile{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;display:block}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.05)}
+.tile .gl{position:absolute;left:12px;right:12px;bottom:12px;padding:20px 22px;border-radius:16px;display:grid;gap:6px}
+.tile .top{display:flex;justify-content:space-between;align-items:center}
+.tile .w{font-size:clamp(26px,2.6vw,38px);letter-spacing:-.03em;line-height:1}
+.tile .o{font-size:14px;color:#dcdad5}
+
+/* timeline strip */
+.tl-wrap{position:relative}
+.tl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 24px;margin:0 calc(-1*var(--gut));scrollbar-width:none;cursor:grab}
+.tl::-webkit-scrollbar{display:none}
+.tl.drag{cursor:grabbing;scroll-snap-type:none}
+.tl figure{position:relative;flex:0 0 auto;margin:0;height:min(58vh,520px);border-radius:var(--r);overflow:hidden;scroll-snap-align:start;background:var(--concrete-2)}
+.tl figure img{height:100%;width:auto;max-width:none;object-fit:cover;pointer-events:none;user-select:none}
+.tl figure.txt{width:min(78vw,320px);padding:28px;display:flex;flex-direction:column;justify-content:space-between;
+  background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(0deg,var(--line) 1px,transparent 1px) 0 0/24px 24px,var(--concrete-2)}
+.tl figure.txt .y{font:300 64px/.9 var(--sans);letter-spacing:-.05em}
+.tl figure.txt p{margin:0;font-size:19px;line-height:1.3}
+.tl figure.txt small{font:400 13px/1.4 var(--mono);color:var(--mut)}
+.tl figcaption.gl{position:absolute;left:12px;bottom:12px;right:auto;max-width:calc(100% - 24px);padding:12px 16px;border-radius:14px;font-size:14px;display:flex;gap:12px;align-items:center}
+.tl figcaption .y{font:500 12px/1 var(--mono);color:var(--sig)}
+.rule{position:relative;height:28px;margin-top:6px;
+  background:linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px) 0 100%/20px 8px repeat-x,linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 0 100%/100px 16px repeat-x}
+.rule i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--sig);transform-origin:0 50%;transform:scaleX(0)}
+.tl-nav{display:flex;gap:8px}
+.tl-nav button{width:46px;height:46px;border-radius:50%;border:0;color:var(--ink);font:400 18px/1 var(--sans);cursor:pointer}
+
+/* chevron plant: before / after */
+.plant{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.ba{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;--x:50%;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.ba .h{position:absolute;top:0;bottom:0;left:var(--x);width:0;pointer-events:none}
+.ba .h::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:rgba(255,255,255,.8)}
+.ba .knob{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:500 12px var(--mono)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lb{position:absolute;top:14px;padding:9px 13px;border-radius:12px}
+.ba .lb.l{left:14px}.ba .lb.r{right:14px}
+.plant .info{padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px),linear-gradient(0deg,var(--line) 1px,transparent 1px);background-size:32px 32px}
+.plant h3{margin:14px 0 14px;font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1.08;letter-spacing:-.03em}
+.plant p{margin:0;color:#d6d4cf}
+
+/* numbers as a spec sheet */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.nums>div{padding:28px 22px 8px 0;border-right:1px solid var(--line);margin-right:22px}
+.nums>div:last-child{border-right:0}
+.nums b{display:block;font:300 clamp(40px,4.6vw,72px)/1 var(--sans);letter-spacing:-.05em;margin:16px 0 10px;font-variant-numeric:tabular-nums}
+.nums span{font-size:15px;color:#cfccc6}
+
+/* quote over the plant hall */
+.qt{position:relative;padding:clamp(100px,14vw,200px) var(--gut);overflow:hidden}
+.qt>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.75)}
+.qt .gl{max-width:860px;margin:0 auto;padding:clamp(28px,4vw,56px)}
+.qt img.lg{height:30px;width:auto;margin-bottom:28px;filter:brightness(0) invert(1);opacity:.9}
+.qt blockquote{margin:0;font-weight:300;font-size:clamp(22px,2.4vw,34px);line-height:1.3;letter-spacing:-.015em}
+.qt cite{display:block;margin-top:24px;font:400 12px/1.5 var(--mono);letter-spacing:.06em;color:#cfccc6;font-style:normal}
+
+/* family */
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fam .tx{padding:32px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:380px}
+.fam h3{margin:0;font-weight:300;font-size:34px;letter-spacing:-.03em}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:var(--r);min-height:380px;
+  border:1px dashed rgba(255,255,255,.3);color:var(--mut);font:400 13px/1.5 var(--mono);
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px)}
+
+/* end + footer as drawing title block */
+.end{position:relative;min-height:80svh;display:grid;place-items:center;padding:var(--gut);overflow:hidden;text-align:center}
+.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.end .gl{padding:clamp(32px,5vw,64px);max-width:760px}
+.end .h2{margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--ink);color:#141414;font-weight:500;font-size:16px;transition:transform .3s,background .3s}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.btn i{width:8px;height:8px;border-radius:50%;background:var(--sig)}
+.ft{margin:0 var(--gut) var(--gut);display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border:1px solid var(--line);border-radius:6px}
+.ft>div{padding:18px 20px;border-right:1px solid var(--line);display:grid;gap:10px;align-content:start;font-size:14px}
+.ft>div:last-child{border-right:0}
+.ft img{height:20px;width:auto}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero>img{animation:none;transform:none}}
+
+@media (max-width:900px){
+  .hd nav a:not(.cta){display:none}
+  .hero-in,.plant{grid-template-columns:1fr}
+  .tri{grid-template-columns:1fr}.tile{aspect-ratio:4/3}
+  .nums{grid-template-columns:1fr 1fr}.nums>div:nth-child(2){border-right:0}
+  .fam{grid-template-columns:1fr}.fam .tx,.ph{min-height:260px}
+  .ft{grid-template-columns:1fr 1fr}.ft>div:nth-child(2){border-right:0}.ft>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .scroll-hint{display:none}
+}
+</style>
+</head>
+<body>
+<!-- liquid-glass refraction (Chromium only; other browsers keep plain frosted glass) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="refract" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/>
+    <feGaussianBlur in="n" stdDeviation="2" result="nb"/>
+    <feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="hd gl">
+  <a class="logo" href="#top"><img src="img/kastador-light.png" alt="Kastador"></a>
+  <nav><a href="#dirs">Проекты</a><a href="#tl">25 лет</a><a href="#plant">Завод Chevron</a><a href="#fam">Семья</a><a class="cta" href="#contact">Обсудить проект</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img src="img/tum-night.webp" alt="ЖК Tumarsana вечером, визуализация">
+    <div class="mullions"></div>
+    <div class="mk scroll-hint">47.11° N · 51.92° E · Атырау</div>
+    <div class="hero-in">
+      <div class="slab gl rv">
+        <div class="mk"><span><b>●</b> Сейчас строим: ЖК Tumarsana</span><span>Отм. +48.000</span></div>
+        <h1 class="h1">Строим<br><em>на десятилетия</em></h1>
+        <p class="lead">То, что мы строим, остаётся людям: дом, где спокойно; место, где работают вместе; площадь, которой гордится город.</p>
+      </div>
+      <aside class="spec gl rv">
+        <div class="big"><b data-count="25">25</b><span>лет генподряда в Атырау</span></div>
+        <dl>
+          <dt>Лицензия</dt><dd>I категория</dd>
+          <dt>Бетон</dt><dd>собственный завод</dd>
+          <dt>Цикл</dt><dd>проект · стройка · пусконаладка</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="dirs">
+    <div class="sec-hd rv"><h2 class="h2">Что мы строим</h2><span class="mk">Лист 01 / 05</span></div>
+    <div class="tri">
+      <a class="tile rv" href="#tl"><img src="img/tum-towers.webp" alt="" loading="lazy">
+        <div class="gl dk"><div class="top"><span class="axis">А</span><span class="mk">с 2003</span></div><div class="w">Дом</div><div class="o">Жилые комплексы: «Опера», «Академия», «Ривьера», Tumarsana</div></div></a>
+      <a class="tile rv" href="#plant"><img src="img/office-stair.webp" alt="" loading="lazy">
+        <div class="gl dk"><div class="top"><span class="axis">Б</span><span class="mk">с 2008</span></div><div class="w">Вдохновение</div><div class="o">Офисы и промышленность: завод для Chevron, Народный банк</div></div></a>
+      <a class="tile rv" href="#tl"><img src="img/flag-day.webp" alt="" loading="lazy" style="object-position:50% 20%">
+        <div class="gl dk"><div class="top"><span class="axis">В</span><span class="mk">с 2009</span></div><div class="w">Гордость</div><div class="o">Площадь с флагштоком, школа на 624 ученика, дороги</div></div></a>
+    </div>
+  </section>
+
+  <section class="sec" id="tl" style="padding-top:0">
+    <div class="sec-hd rv"><h2 class="h2">25 лет в Атырау</h2><div class="tl-nav"><button class="gl" data-dir="-1" aria-label="Назад">←</button><button class="gl" data-dir="1" aria-label="Вперёд">→</button></div></div>
+    <div class="tl-wrap">
+      <div class="tl" id="strip">
+        <figure class="txt"><span class="y">2001</span><div><p>Основание компании в Атырау</p></div><small>ТОО «ДСУ Кастадор»</small></figure>
+        <figure class="txt"><span class="y">2003</span><div><p>ЖК «Опера»</p></div><small>2003–2005 · 9 400 м²</small></figure>
+        <figure><img src="img/academy.webp" alt="" loading="lazy"><figcaption class="gl"><span class="y">2006</span>ЖК «Академия» · 11 200 м²</figcaption></figure>
+        <figure class="txt"><span class="y">2009</span><div><p>Дороги и тепловые сети, Жанаозен</p></div><small>2009–2012 · 9 464 млн ₸</small></figure>
+        <figure><img src="img/t0.webp" alt="" loading="lazy"><figcaption class="gl"><span class="y">05.2011</span>Степь, где будет завод Chevron</figcaption></figure>
+        <figure><img src="img/frame-2012.webp" alt="" loading="lazy"><figcaption class="gl"><span class="y">01.2012</span>Завод Chevron: под крышей</figcaption></figure>
+        <figure><img src="img/nazarbayev-2013.webp" alt="" loading="lazy"><figcaption class="gl"><span class="y">06.2013</span>Завод открывает Президент Казахстана</figcaption></figure>
+        <figure><img src="img/school-aerial.webp" alt="" loading="lazy"><figcaption class="gl"><span class="y">2016</span>Школа на 624 ученика</figcaption></figure>
+        <figure><img src="img/flag-night.webp" alt="" loading="lazy"><figcaption class="gl"><span class="y">2018</span>Площадь с флагштоком</figcaption></figure>
+        <figure><img src="img/tum-entrance.webp" alt="" loading="lazy"><figcaption class="gl"><span class="y">2023</span>ЖК Tumarsana · визуализация</figcaption></figure>
+        <figure class="txt"><span class="y">2026</span><div><p>Дальше — следующие десятилетия</p></div><small>Отм. +∞</small></figure>
+      </div>
+      <div class="rule"><i id="prog"></i></div>
+    </div>
+  </section>
+
+  <section class="sec" id="plant" style="padding-top:0">
+    <div class="sec-hd rv"><h2 class="h2">От голой степи до пусконаладки</h2><span class="mk">Лист 03 / 05</span></div>
+    <div class="plant">
+      <div class="ba rv">
+        <img src="img/t5.webp" alt="Завод сдан, июль 2013" loading="lazy">
+        <div class="top"><img src="img/t0.webp" alt="Степь, май 2011" loading="lazy"></div>
+        <div class="h"><div class="knob gl dk">⟷</div></div>
+        <span class="lb l gl dk mk">Май 2011</span><span class="lb r gl dk mk">Июль 2013</span>
+        <input type="range" min="0" max="100" value="50" aria-label="До и после">
+      </div>
+      <div class="info gl rv">
+        <div>
+          <span class="mk"><b>●</b> EPC под ключ · Chevron MunaiGas</span>
+          <h3>Атырауский завод трубопроводной арматуры</h3>
+          <p>Проектирование, строительство и пусконаладка за два года. В июне 2013-го завод открыл Президент Казахстана.</p>
+        </div>
+        <dl class="pdl"><dt>Площадь</dt><dd>14 512 м²</dd><dt>Срок</dt><dd>2011–2013</dd><dt>Травмы</dt><dd>0 за 589 640 чел.-ч</dd></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="nums">
+      <div class="rv"><span class="mk">01</span><b data-count="25">25</b><span>лет в Атырау</span></div>
+      <div class="rv"><span class="mk">02</span><b data-count="589640">589 640</b><span>человеко-часов без травм на заводе Chevron</span></div>
+      <div class="rv"><span class="mk">03</span><b>I</b><span>категория строительной лицензии</span></div>
+      <div class="rv"><span class="mk">04</span><b data-count="9464">9 464</b><span>млн ₸ — крупнейший контракт, Жанаозен</span></div>
+    </div>
+  </section>
+
+  <section class="qt">
+    <img src="img/plant-hall.webp" alt="" loading="lazy">
+    <div class="gl dk rv">
+      <img class="lg" src="img/chevron.svg" alt="Chevron">
+      <blockquote>«Компания ТОО ДСУ Кастадор оправдало наши ожидания и зарекомендовало себя надежным партнером в сфере EPC проектов, способным выполнять поставленные задачи».</blockquote>
+      <cite>Генеральный менеджер, производственные объекты Шеврон Мунайгаз Инк. в Атырау · письмо-отзыв</cite>
+    </div>
+  </section>
+
+  <section class="sec" id="fam">
+    <div class="fam">
+      <div class="tx gl rv"><span class="mk">Основатель</span><h3>[Имя основателя]</h3><p style="margin:0;color:#d6d4cf">Кастадор — семейная компания из Атырау. Мы живём в городе, который строим.</p></div>
+      <div class="ph rv">Фото: основатель на объекте. Только реальный снимок, без стока</div>
+      <div class="ph rv">Фото: семья основателя</div>
+    </div>
+  </section>
+
+  <section class="end" id="contact">
+    <img src="img/plant-dusk.webp" alt="" loading="lazy">
+    <div class="gl dk rv"><h2 class="h2">Построим и для вас.<br>На десятилетия.</h2><a class="btn" href="#contact"><i></i>Обсудить проект</a></div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div><img src="img/kastador-light.png" alt="Kastador"><span class="mk">ТОО «ДСУ Кастадор» · 2001–2026</span></div>
+  <div><span class="mk">Адрес</span>ул. Элеваторная, 17, Атырау</div>
+  <div><span class="mk">Контакты</span><span style="color:var(--mut)">[Телефон и e-mail]</span></div>
+  <div><span class="mk">Лист</span>05 / 05</div>
+</footer>
+
+<script>
+/* Chromium supports SVG filters inside backdrop-filter: turn on the refraction there */
+if(/Chrome\//.test(navigator.userAgent)&&!/Edg\//.test(navigator.userAgent)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('refract');
+
+/* pointer-tracked specular highlight */
+addEventListener('pointermove',function(e){var g=e.target.closest&&e.target.closest('.gl');if(!g)return;var r=g.getBoundingClientRect();
+  g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(n){var i=[].indexOf.call(n.parentNode.children,n);n.style.transitionDelay=Math.min(i,4)*90+'ms';io.observe(n)});
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,to=+el.dataset.count,t0=performance.now();
+  (function f(t){var p=Math.min(1,(t-t0)/1800),q=1-Math.pow(1-p,4);el.textContent=fmt(Math.round(to*q));if(p<1)requestAnimationFrame(f)})(t0)})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(n){co.observe(n)});
+
+/* timeline: drag, buttons, progress rule */
+var s=document.getElementById('strip'),pg=document.getElementById('prog'),down=null;
+function prog(){var m=s.scrollWidth-s.clientWidth;pg.style.transform='scaleX('+(m>0?s.scrollLeft/m:0)+')'}
+s.addEventListener('scroll',prog,{passive:true});prog();
+s.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down={x:e.clientX,l:s.scrollLeft};s.classList.add('drag')});
+addEventListener('pointermove',function(e){if(down)s.scrollLeft=down.l-(e.clientX-down.x)});
+addEventListener('pointerup',function(){down=null;s.classList.remove('drag')});
+document.querySelectorAll('.tl-nav button').forEach(function(b){b.onclick=function(){s.scrollBy({left:+b.dataset.dir*s.clientWidth*.7,behavior:'smooth'})}});
+
+/* before / after */
+document.querySelectorAll('.ba').forEach(function(w){var r=w.querySelector('input');r.addEventListener('input',function(){w.style.setProperty('--x',r.value+'%')});
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1600),q=1-Math.pow(1-p,3),v=100-50*q;r.value=v;w.style.setProperty('--x',v+'%');if(p<1)requestAnimationFrame(f)})(t0)}},{threshold:.5}).observe(w)});
+</script>
+</body>
+</html>
